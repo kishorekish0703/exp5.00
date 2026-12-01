@@ -2,31 +2,35 @@
 pipeline {
     agent any
 
+    environment {
+        DOCKER = 'C:\\Users\\student\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
+    }
+
     stages {
 
         stage('Checkout') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/kishorekish0703/exp5.00.git'
+                echo 'Repository checkout completed'
             }
         }
 
         stage('Build Application') {
             steps {
-                echo 'Building the application...'
                 bat 'dir'
+                echo 'Application build completed'
             }
         }
 
         stage('Check Docker') {
             steps {
-                bat 'docker --version'
+                bat '"%DOCKER%" --version'
+                bat '"%DOCKER%" ps'
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t kishore0703/exp5.00:latest .'
+                bat '"%DOCKER%" build -t kishore0703/exp5.00:latest .'
             }
         }
 
@@ -38,8 +42,8 @@ pipeline {
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
                     bat '''
-                        echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin
-                        docker push kishore0703/exp5.00:latest
+                        echo %DOCKER_PASS% | "%DOCKER%" login -u %DOCKER_USER% --password-stdin
+                        "%DOCKER%" push kishore0703/exp5.00:latest
                     '''
                 }
             }
@@ -50,7 +54,6 @@ pipeline {
         success {
             echo 'Pipeline executed successfully!'
         }
-
         failure {
             echo 'Pipeline execution failed!'
         }
