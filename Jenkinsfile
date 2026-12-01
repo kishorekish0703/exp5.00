@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = 'kishore0703'
+        DOCKER_IMAGE = 'kishore0703/exp5.00'
         DOCKER_CREDENTIALS = 'dockerhub_cred'
     }
 
